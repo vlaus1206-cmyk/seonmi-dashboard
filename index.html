@@ -22,7 +22,6 @@
   --card:#FFFFFF; --bg:#F7FCF2;
   /* 메인 = 예쁜 연두색 (솔·앱 아이콘만 보라 유지) */
   --accent:#68B943; --accent-d:#4E9A2E; --accent-l:#EBF8DF; --accent-2:#8CD85A; --accent-3:#A9E07E;
-  --purple:#7C5CFF; --purple-d:#5B3FD9; --purple-l:#EFEAFF;
   --peach:#FFB59E; --mint:#9FD8C4; --butter:#FFD98E; --rose:#FF9FB2;
   --shadow:0 14px 40px -26px rgba(76,96,50,.34), 0 2px 8px rgba(76,96,50,.05);
   --r:22px;
@@ -629,7 +628,7 @@ function drawWallDecor(){
   // ---- bunting (left wall, birthday)
   const y0=0.9, y1=4.9, zTop=4.55, sag=0.55;
   const bunt = (t)=>{ const y = y0+(y1-y0)*t; const z = zTop - Math.sin(Math.PI*t)*sag; return P(0,y,z); };
-  s += `<path d="M ${bunt(0).map(v=>v.toFixed(1)).join(' ')} Q ${bunt(.5).map(v=>v.toFixed(1)).join(' ')} ${bunt(1).map(v=>v.toFixed(1)).join(' ')}" fill="none" stroke="#C9B7D6" stroke-width="1.6"/>`;
+  s += `<path d="M ${bunt(0).map(v=>v.toFixed(1)).join(' ')} Q ${bunt(.5).map(v=>v.toFixed(1)).join(' ')} ${bunt(1).map(v=>v.toFixed(1)).join(' ')}" fill="none" stroke="#C6D5B4" stroke-width="1.6"/>`;
   const cols=['#FFB3C6','#FFD98E','#A9CBEF','#A8DC88','#9FD8C4','#FFB59E','#BEE39F'];
   for(let i=0;i<7;i++){
     const t=i/7+.03;
@@ -660,7 +659,7 @@ function drawWallDecor(){
   s += `<g><circle cx="${ckx}" cy="${cky}" r="21" fill="#FFFDF8" stroke="#E7D3BC" stroke-width="3"/>
     <circle cx="${ckx}" cy="${cky}" r="2" fill="#8C7A90"/>
     ${line([ckx,cky],[ckx+8,cky-6],'stroke="#8C7A90" stroke-width="2" stroke-linecap="round"')}
-    ${line([ckx,cky],[ckx-3,cky-11],'stroke="#B9A6C4" stroke-width="2" stroke-linecap="round"')}
+    ${line([ckx,cky],[ckx-3,cky-11],'stroke="#A9B39C" stroke-width="2" stroke-linecap="round"')}
     <circle cx="${ckx+11}" cy="${cky+9}" r="2.4" fill="#FFB59E"/></g>`;
 
   // ---- shelf with books (right wall)
@@ -738,7 +737,7 @@ function deskObj(){
   s += poly([P(8.45,.61,2.3),P(8.9,.61,2.3),P(8.9,.61,2.24),P(8.45,.61,2.24)],'fill="#A9E07E"');
   // laptop
   s += box(6.98,.55,topZ,1.05,.68,.05,['#F4EEF8','#E2D9EC','#D6CBDF']);
-  s += poly([P(7.02,.56,2.44),P(7.99,.56,2.44),P(7.99,.56,1.6),P(7.02,.56,1.6)],'fill="#3B3152" stroke="#7A6A96" stroke-width="1.2" stroke-linejoin="round"');
+  s += poly([P(7.02,.56,2.44),P(7.99,.56,2.44),P(7.99,.56,1.6),P(7.02,.56,1.6)],'fill="#3B3152" stroke="#7A8A70" stroke-width="1.2" stroke-linejoin="round"');
   s += poly([P(7.08,.565,2.36),P(7.93,.565,2.36),P(7.93,.565,1.68),P(7.08,.565,1.68)],'fill="url(#screenG)"');
   s += poly([P(7.14,.57,2.26),P(7.56,.57,2.26),P(7.56,.57,2.21),P(7.14,.57,2.21)],'fill="rgba(255,255,255,.6)"');
   s += poly([P(7.14,.57,2.12),P(7.82,.57,2.12),P(7.82,.57,2.07),P(7.14,.57,2.07)],'fill="rgba(255,255,255,.32)"');
@@ -798,7 +797,7 @@ function cakeObj(){
   // balloons
   const b=[ [tx-46,ty-118,19,'#A8DC88'], [tx-6,ty-146,22,'#FFB3C6'], [tx+38,ty-112,17,'#FFD98E'] ];
   b.forEach(([bx,by,r,c],i)=>{
-    s += `<g class="balloon b${i}"><path d="M ${bx} ${by+r} Q ${bx-8} ${by+r+26} ${tx+(i-1)*8} ${ty+4}" fill="none" stroke="#CBBBD8" stroke-width="1.4"/>
+    s += `<g class="balloon b${i}"><path d="M ${bx} ${by+r} Q ${bx-8} ${by+r+26} ${tx+(i-1)*8} ${ty+4}" fill="none" stroke="#C6D5B4" stroke-width="1.4"/>
     <ellipse cx="${bx}" cy="${by}" rx="${r*.86}" ry="${r}" fill="${c}" opacity=".95"/>
     <ellipse cx="${bx-r*.3}" cy="${by-r*.35}" rx="${r*.26}" ry="${r*.34}" fill="rgba(255,255,255,.65)"/>
     <polygon points="${bx-4},${by+r-2} ${bx+4},${by+r-2} ${bx},${by+r+4}" fill="${c}"/></g>`;
@@ -835,15 +834,15 @@ function healthObj(){
   s += box(1.62,8.94,.56,.4,.13,.02,['#E8797C','#D9696C','#D0605F']);
   s += box(1.75,8.81,.56,.13,.4,.02,['#E8797C','#D9696C','#D0605F']);
   const [hx,hy]=P(1.83,9.09,.58);
-  s += `<path d="M ${hx-14} ${hy} q 14 -15 28 0" fill="none" stroke="#B9A6C4" stroke-width="3" stroke-linecap="round"/>`;
+  s += `<path d="M ${hx-14} ${hy} q 14 -15 28 0" fill="none" stroke="#A9B39C" stroke-width="3" stroke-linecap="round"/>`;
   // stethoscope draped
   s += `<path d="M ${hx+18} ${hy+22} c 16 10 8 30 -6 32 c -12 2 -16 -8 -8 -14" fill="none" stroke="#8A7C95" stroke-width="2.4" stroke-linecap="round"/>`;
   s += `<circle cx="${hx+4}" cy="${hy+54}" r="5.5" fill="#68B943" stroke="#4E9A2E" stroke-width="1.2"/>`;
   // dumbbell
   s += shadow(2.5,9.55,1.6,.75,.09);
   s += box(2.88,9.8,.18,1.0,.16,.16,['#D6CCDA','#BDB2C6','#AFA3BA']);
-  s += box(2.6,9.66,0,.26,.44,.54,['#8E80A0','#766887','#6B5D7C']);
-  s += box(3.9,9.66,0,.26,.44,.54,['#8E80A0','#766887','#6B5D7C']);
+  s += box(2.6,9.66,0,.26,.44,.54,['#8C9A80','#76866A','#6A7A5F']);
+  s += box(3.9,9.66,0,.26,.44,.54,['#8C9A80','#76866A','#6A7A5F']);
   s += box(2.6,9.66,.54,.26,.44,.03,['#A9E07E','#8CD85A','#68B943']);
   s += box(3.9,9.66,.54,.26,.44,.03,['#A9E07E','#8CD85A','#68B943']);
   return objG('health','구급상자 & 덤벨 · 종합검진 · 청년 PT',s);
@@ -855,7 +854,7 @@ function shoeShape(cx,cy,rot,sc,accent){
     <path d="M -38 3 C -38 11 -34 15 -27 15 L 31 15 C 37 15 40 10 39 5 C 38 0 34 -2 29 -2 L -34 -2 C -37 -2 -38 0 -38 3 Z" fill="#FFFDF8" stroke="rgba(96,74,58,.3)" stroke-width="1.2"/>
     <path d="M -36 1 C -37 -11 -34 -19 -28 -21 C -24 -22 -21 -18 -20 -14 L -12 -17 C -5 -20 2 -17 8 -13 C 14 -9 21 -8 28 -8 C 34 -8 38 -5 38 0 Z" fill="url(#shoeG)" stroke="rgba(96,74,58,.35)" stroke-width="1.3" stroke-linejoin="round"/>
     <path d="M -30 -20 C -29 -12 -30 -4 -32 1 L -37 1 C -37 -9 -34 -18 -30 -20 Z" fill="${accent}" opacity=".85"/>
-    <path d="M -19 -13 L -8 -17 M -12 -9 L -1 -13 M -5 -5 L 6 -9" stroke="#A996C4" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M -19 -13 L -8 -17 M -12 -9 L -1 -13 M -5 -5 L 6 -9" stroke="#94A88A" stroke-width="1.8" stroke-linecap="round"/>
     <path d="M 8 -12 C 16 -8 24 -7 32 -7" fill="none" stroke="rgba(104,185,67,.45)" stroke-width="2" stroke-linecap="round"/>
     <path d="M -38 3 L 39 3" stroke="rgba(96,74,58,.16)" stroke-width="1"/>
   </g>`;
@@ -864,17 +863,17 @@ function shoeShape(cx,cy,rot,sc,accent){
 function shoesObj(){
   let s = shadow(5.3,9.2,1.4,.95,.10);
   s += box(5.35,9.25,0,1.34,.9,.44,['#FBF3E6','#EFE2D0','#E7D8C3']);
-  s += box(5.35,9.25,.44,.08,.9,.05,['#BEE39F','#93C96E','#AB95DE']);
-  s += box(5.35,9.25,0,1.34,.06,.44,['#BEE39F','#93C96E','#AB95DE']);
+  s += box(5.35,9.25,.44,.08,.9,.05,['#C4E6A6','#A9D685','#9CCD76']);
+  s += box(5.35,9.25,0,1.34,.06,.44,['#C4E6A6','#A9D685','#9CCD76']);
   // bib card
   const [bx,by]=P(6.35,9.9,.02);
   s += `<g transform="translate(${bx} ${by}) rotate(-4)">
     <rect x="-23" y="-62" width="46" height="62" rx="5" fill="rgba(94,70,52,.14)" filter="url(#soft)"/>
-    <rect x="-23" y="-64" width="46" height="62" rx="5" fill="#FFFFFF" stroke="#E4D5E8" stroke-width="1.4"/>
+    <rect x="-23" y="-64" width="46" height="62" rx="5" fill="#FFFFFF" stroke="#DDEBCF" stroke-width="1.4"/>
     <rect x="-23" y="-64" width="46" height="13" rx="4" fill="#68B943"/>
     <text x="0" y="-54.5" text-anchor="middle" font-size="6.2" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">2027 대구마라톤</text>
     <text x="0" y="-29" text-anchor="middle" font-size="15" font-weight="900" fill="#3B3152" font-family="system-ui,sans-serif" letter-spacing="0.4">334116</text>
-    <text x="0" y="-13" text-anchor="middle" font-size="6.6" fill="#9C8FAC" font-family="system-ui,sans-serif">10KM · 2차 접수</text>
+    <text x="0" y="-13" text-anchor="middle" font-size="6.6" fill="#93A088" font-family="system-ui,sans-serif">10KM · 2차 접수</text>
     <circle cx="-17" cy="-57.5" r="1.4" fill="#fff" opacity=".8"/><circle cx="17" cy="-57.5" r="1.4" fill="#fff" opacity=".8"/>
   </g>`;
   // shoes
@@ -897,10 +896,10 @@ function parcelsObj(){
   const [mx,my]=P(9.28,7.62,1.42);
   s += `<g>
     ${cyl(mx,my,13,6.5,15,['#F3EDFF','#BEE39F'])}
-    <ellipse cx="${mx}" cy="${my}" rx="9.2" ry="4.6" fill="#E6DBFF"/>
+    <ellipse cx="${mx}" cy="${my}" rx="9.2" ry="4.6" fill="#E3F4D3"/>
     <path d="M ${mx-4} ${my-3} c 2 -4 6 -4 8 0 c -3 3 -5 3 -8 0 Z" fill="#FF9FB2" opacity=".9"/>
-    <path d="M ${mx+12} ${my+1} q 13 4 0 11" fill="none" stroke="#B49CE8" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M ${mx-5} ${my-17} q 4 -6 0 -12 M ${mx+5} ${my-17} q 4 -6 0 -12" fill="none" stroke="#D9CDEA" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+    <path d="M ${mx+12} ${my+1} q 13 4 0 11" fill="none" stroke="#9CCB7C" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M ${mx-5} ${my-17} q 4 -6 0 -12 M ${mx+5} ${my-17} q 4 -6 0 -12" fill="none" stroke="#D3E9C1" stroke-width="2" stroke-linecap="round" opacity=".85"/>
   </g>`;
   // carrot (당근)
   const [cxx,cyy]=P(9.95,9.35,.02);
@@ -1010,11 +1009,11 @@ function initRoom(){
     <linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF1E4"/><stop offset="1" stop-color="#F4E5D3"/></linearGradient>
     <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF6EE"/><stop offset="1" stop-color="#F7EBDD"/></linearGradient>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6D4"/><stop offset="0.55" stop-color="#FDE8E4"/><stop offset="1" stop-color="#DCEBFA"/></linearGradient>
-    <linearGradient id="rugG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBE2FB"/><stop offset="1" stop-color="#D6C6F5"/></linearGradient>
+    <linearGradient id="rugG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDF9DF"/><stop offset="1" stop-color="#CBEAAF"/></linearGradient>
     <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4B3A78"/><stop offset="1" stop-color="#2C2340"/></linearGradient>
     <linearGradient id="calG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CD85A"/><stop offset="1" stop-color="#5FAF35"/></linearGradient>
     <linearGradient id="solG" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#B7A0FF"/><stop offset="1" stop-color="#6B4EE6"/></linearGradient>
-    <linearGradient id="shoeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4DCF0"/></linearGradient>
+    <linearGradient id="shoeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6EFDC"/></linearGradient>
     <linearGradient id="shadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E3C2"/><stop offset="1" stop-color="#EBCB9B"/></linearGradient>
     <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFE7B4" stop-opacity=".95"/><stop offset="0.55" stop-color="#FFDFA8" stop-opacity=".38"/><stop offset="1" stop-color="#FFD98E" stop-opacity="0"/></radialGradient>
     <radialGradient id="bulbG"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
