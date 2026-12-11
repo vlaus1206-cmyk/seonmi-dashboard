@@ -831,8 +831,9 @@ button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:trans
   function groupTitle(gid) {
     if (gid === 'today') {
       var d = parseYmd(SNAP_DAY);
-      var lbl = (d.getMonth() + 1) + '/' + d.getDate() + ' (' + DAYS[d.getDay()] + ')';
-      return todayKey === SNAP_DAY ? '오늘 (' + lbl + ')' : lbl;
+      var md = (d.getMonth() + 1) + '/' + d.getDate();
+      if (todayKey === SNAP_DAY) { return '오늘 (' + md + ' ' + DAYS[d.getDay()] + ')'; }
+      return md + ' (' + DAYS[d.getDay()] + ')';
     }
     if (gid === 'week') { return '이번 주'; }
     return '내가 추가한 일';
