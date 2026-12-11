@@ -958,7 +958,8 @@ button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:trans
     if (!resetArmed) {
       resetArmed = true;
       this.textContent = '한 번 더 누르면 초기화';
-      resetTimer = window.setTimeout(disarmReset, 3500);
+      this.classList.add('is-armed');
+      resetTimer = window.setTimeout(disarmReset, 6000);
       return;
     }
     disarmReset();
