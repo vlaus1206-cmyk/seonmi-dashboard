@@ -169,6 +169,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hq-ai p{font-size:11px;color:var(--ink2);line-height:1.5;margin-top:4px}
 .hq-block{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
 .hq-block li{font-size:11.5px;font-weight:700;color:var(--ink);background:#FFF6E5;border:1px solid #F5E3C2;border-radius:99px;padding:5px 10px}
+.hq-note{font-size:11px;color:var(--ink2);line-height:1.5;margin-top:7px;word-break:keep-all}
 @media (max-width:760px){
   .hq-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hq-cols{grid-template-columns:1fr}
@@ -387,16 +388,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div class="sec-head">
       <div>
         <h2 id="hqTitle">🧭 AI 사단 보고서</h2>
-        <p>사단장 피클 🥒이 매일 정리하는 AI 사단 본부 현황 · 정기 점검 매일 09:00 · 13:00 · 18:00 · 21:00 · 2026.12.19 17:36 기준</p>
+        <p>사단장 피클 🥒이 매일 정리하는 AI 사단 본부 현황 · 정기 점검 매일 09:00 · 13:00 · 18:00 · 21:00 · 2026.12.19 21:05 기준</p>
       </div>
       <span class="right legend">노션 「05 사단 보고서」와 같은 내용</span>
     </div>
     <div class="hq-stats">
       <div class="hq-stat hq-tot"><span class="lbl">전체</span><span class="val">20<small>건</small></span></div>
-      <div class="hq-stat hq-ok"><span class="lbl">완료</span><span class="val">3</span></div>
+      <div class="hq-stat hq-ok"><span class="lbl">완료</span><span class="val">4</span></div>
       <div class="hq-stat hq-run"><span class="lbl">진행 중</span><span class="val">1</span></div>
-      <div class="hq-stat hq-cancel"><span class="lbl">취소</span><span class="val">1</span></div>
-      <div class="hq-stat hq-wait"><span class="lbl">대기</span><span class="val">12</span></div>
+      <div class="hq-stat hq-cancel"><span class="lbl">취소</span><span class="val">2</span></div>
+      <div class="hq-stat hq-wait"><span class="lbl">대기</span><span class="val">10</span></div>
       <div class="hq-stat hq-check"><span class="lbl">확인 필요</span><span class="val">3</span></div>
     </div>
     <div class="hq-cols">
@@ -405,28 +406,29 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
         <ul class="hq-list">
           <li><b>도쿄 1/1 후지산 버스투어 여부</b>AIHQ-10 · 승호 님과 상의 후 확정</li>
           <li><b>카카오 테리파머 수건 10장 리뷰 작성 완료 확인</b>AIHQ-16 · 진행 중</li>
+          <li><b>1월 교육 비교 우선순위 (직무 전환 vs 창업)</b>AIHQ-13 · Claude 09·18시 정기 점검 예약 승인 여부(AIHQ-1)도 함께</li>
         </ul>
         <h3 style="margin-top:12px">🚧 막힌 부분</h3>
         <ul class="hq-block">
-          <li>Claude 쓰기 시험</li>
           <li>Aside 노션 400 오류</li>
           <li>뮤즈 노션 연결</li>
         </ul>
+        <p class="hq-note">Claude 쓰기 시험은 해결! 1월 교육 비교는 후보 전달을 마쳐 방향 선택만 남았어요.</p>
       </div>
       <div class="hq-box">
         <h3>🤖 AI별 현황</h3>
         <div class="hq-ai">
           <div class="ai">
             <div class="who">🥒 피클 <span class="role">사단장 겸 실무</span></div>
-            <p>완료: AIHQ-3 · 12 · 14 / 취소: AIHQ-15 / 진행 중: AIHQ-16 / 대기: 도쿄 · 정부24</p>
+            <p>완료 3(AIHQ-3 · 12 · 14) · 취소 1(AIHQ-15) · 진행 중 1(AIHQ-16) · 대기 2(도쿄 · 정부24) · 무인 예약 세션 접근 확인 완료</p>
           </div>
           <div class="ai">
-            <div class="who">🟠 Claude <span class="tag">대기</span></div>
-            <p>쓰기 시험(AIHQ-1) · 1월 직무전환 교육 비교(AIHQ-13) 대기 / 외래 리마크(AIHQ-8) 보류</p>
+            <div class="who">🟠 Claude <span class="tag">검수 통과</span></div>
+            <p>노션 수신·DB 쓰기 시험 완료(AIHQ-1, 피클 검수 통과) · 병원 리마크 취소(AIHQ-8, 실습과제) · 1월 교육 비교(AIHQ-13) 후보 전달 완료 · 우선순위 대기</p>
           </div>
           <div class="ai">
             <div class="who">🟢 Aside <span class="tag">대기</span></div>
-            <p>노션 400 복구(AIHQ-2) · 블로그 4건 대기</p>
+            <p>노션 400 오류 복구(AIHQ-2) · 블로그 4건 대기</p>
           </div>
           <div class="ai">
             <div class="who">🎵 뮤즈 <span class="tag">대기</span></div>
@@ -541,7 +543,7 @@ const KPIS = [
   {icon:'🎁', label:'기프티콘 응모', value:'35건 · 당첨 0', sub:'매일 13:30 당일 마감만 · 오늘 한국지역정보개발원 발표'},
   {icon:'🔋', label:'배터리 교체', value:'완료', sub:'투바 대구역점 155,000원 · 1년 보증 · 12/19 완료'},
   {icon:'✈️', label:'연말 여행', value:'도쿄 3박', sub:'롯폰기 근처 3박 예약 완료 · 1/1 후지산 버스투어 상의 · 1/2 숙소 남음'},
-  {icon:'🧭', label:'AI 사단 보고서', value:'20건 · 완료 3', sub:'진행 중 1 · 취소 1 · 대기 12 · 확인 필요 3 · 매일 09·13·18·21시 정기 점검'}
+  {icon:'🧭', label:'AI 사단 보고서', value:'20건 · 완료 4', sub:'2026.12.19 21:05 기준 · 진행 중 1 · 취소 2 · 대기 10 · 확인 필요 3 · 매일 09·13·18·21시 정기 점검'}
 ]
 
 const DONE = [
